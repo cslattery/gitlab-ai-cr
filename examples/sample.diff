@@ -1,0 +1,20 @@
+diff --git a/app/search.py b/app/search.py
+index 1234567..89abcde 100644
+--- a/app/search.py
++++ b/app/search.py
+@@ -10,6 +10,20 @@ def get_widget(widget_id: int):
+     return db.execute("SELECT * FROM widgets WHERE id = ?", (widget_id,)).fetchone()
+ 
+ 
++def search_widgets(q: str):
++    # naive implementation for the new endpoint
++    sql = "SELECT * FROM widgets WHERE name LIKE '%" + q + "%'"
++    return db.execute(sql).fetchall()
++
++
+ @app.route("/search")
+ def search():
+-    ...
++    q = request.args.get("q", "")
++    results = search_widgets(q)
++    return jsonify(results)

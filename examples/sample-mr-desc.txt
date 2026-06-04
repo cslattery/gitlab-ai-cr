@@ -1,0 +1,4 @@
+Add simple user query endpoint.
+
+We need a new /search endpoint that takes a q param and returns results from the widgets table.
+The change is behind a feature flag.
